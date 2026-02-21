@@ -1,0 +1,18 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "4000:3000"
+    environment:
+      - VITE_API_URL=http://mock-api:3001
+    depends_on:
+      - mock-api
+
+  mock-api:
+    image: node:20-alpine
+    working_dir: /api
+    volumes:
+      - ./mock-api.js:/api/mock-api.js
+    command: node mock-api.js
+    ports:
+      - "3001:3001"
